@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eef2fa">
+  <meta name="description" content="粘贴 HTML，看看它原本的样子。">
+  <title>看见 · HTML 预览</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar"><a class="brand" href="./" aria-label="看见，首页"><span class="brand-icon">&lt;<i>/</i>&gt;</span><span>看见</span></a><span class="top-note">HTML 内容预览工具</span></header>
+    <main>
+      <section class="intro"><div><p class="eyebrow"><span></span> 让代码变回内容</p><h1>粘贴进来，<br><em>看见原本的样子。</em></h1><p class="subtitle">把 AI 回复中看不懂的 HTML 标签，变成可以直接查看的内容。</p></div><div class="intro-art" aria-hidden="true"><span class="art-tag">&lt;video&gt;</span><span class="art-arrow">↘</span><span class="art-play">▶</span></div></section>
+      <section class="workspace" aria-label="HTML 预览工具">
+        <div class="panel editor-panel"><div class="panel-head"><div><span class="step">01</span><h2>粘贴内容</h2></div><button class="text-button" id="clear" type="button">清空</button></div><label class="sr-only" for="input">粘贴 HTML 内容</label><textarea id="input" spellcheck="false" placeholder="在这里粘贴 HTML 内容…&#10;&#10;例如：&lt;video src=&quot;视频地址&quot; controls&gt;&lt;/video&gt;"></textarea><div class="editor-bottom"><span>支持 HTML 标签或完整页面</span><button class="example-button" id="example" type="button">试试示例 <span>↗</span></button></div></div>
+        <div class="panel preview-panel"><div class="panel-head"><div><span class="step">02</span><h2>预览效果</h2><span class="live"><span></span> 实时预览</span></div><button class="text-button" id="expand" type="button" aria-label="全屏查看预览">全屏查看 <span>↗</span></button></div><div class="preview-body"><div class="empty" id="empty"><div class="empty-icon"><span>&lt; / &gt;</span></div><strong>内容会显示在这里</strong><p>粘贴后自动预览，无需其他操作</p></div><iframe id="preview" title="HTML 预览" sandbox hidden></iframe></div><div class="preview-bottom"><span class="privacy-dot"></span>内容仅在当前浏览器处理</div></div>
+      </section>
+      <p class="footnote">提示：图片和视频需要有效的网络地址；部分网站可能限制外部播放。</p>
+    </main><footer><span>看见 <span class="footer-star">✳</span></span><span>让内容更容易被看见</span></footer>
+  </div>
+  <div class="fullscreen" id="fullscreen" hidden><div class="fullscreen-head"><strong>预览效果</strong><button id="close" type="button">关闭 ✕</button></div><iframe id="full-preview" title="全屏 HTML 预览" sandbox></iframe></div>
+  <script src="app.js"></script>
+</body>
+</html>
