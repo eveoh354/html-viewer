@@ -12,21 +12,31 @@ function unwrap(text) {
   const match = text.trim().match(/^```(?:html)?[ \t]*\r?\n([\s\S]*?)\r?\n```\s*$/i);
   return match ? match[1] : text;
 }
+function preparePreview(text) {
+  const doc = new DOMParser().parseFromString(unwrap(text), 'text/html');
+  const viewport = doc.createElement('meta');
+  viewport.name = 'viewport';
+  viewport.content = 'width=device-width, initial-scale=1';
+  doc.head.prepend(viewport);
+  const style = doc.createElement('style');
+  style.textContent = `video, img { max-width: 100% !important; max-height: calc(100vh - 16px) !important; object-fit: contain; }`;
+  doc.head.append(style);
+  return '<!doctype html>\n' + doc.documentElement.outerHTML;
+}
 function render() {
   const value = input.value;
   const hasContent = Boolean(value.trim());
   empty.hidden = hasContent;
   // The empty state uses flex, so set its display explicitly when populated.
   empty.style.display = hasContent ? 'none' : '';
-  preview.hidden = !hasContent;
-  const html = unwrap(value);
+  const html = preparePreview(value);
   preview.srcdoc = html;
   if (!fullscreen.hidden) fullPreview.srcdoc = html;
 }
 input.addEventListener('input', render);
 document.querySelector('#clear').addEventListener('click', () => { input.value = ''; render(); input.focus(); });
 document.querySelector('#example').addEventListener('click', () => { input.value = example; render(); });
-document.querySelector('#expand').addEventListener('click', () => { fullscreen.hidden = false; fullPreview.srcdoc = unwrap(input.value); document.querySelector('#close').focus(); });
+document.querySelector('#expand').addEventListener('click', () => { fullscreen.hidden = false; fullPreview.srcdoc = preparePreview(input.value); document.querySelector('#close').focus(); });
 document.querySelector('#close').addEventListener('click', () => { fullscreen.hidden = true; fullPreview.srcdoc = ''; document.querySelector('#expand').focus(); });
 document.addEventListener('keydown', event => { if (event.key === 'Escape' && !fullscreen.hidden) document.querySelector('#close').click(); });
 render();
